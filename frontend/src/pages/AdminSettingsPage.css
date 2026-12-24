@@ -1,0 +1,246 @@
+.admin-settings-shell {
+  width: 100%;
+  margin: 0 auto;
+}
+
+.admin-settings-heading,
+.admin-settings-card-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.admin-settings-heading > div:first-child > p:last-child,
+.admin-settings-card-heading p {
+  color: #686868;
+  line-height: 1.6;
+}
+
+.admin-settings-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 30px 0 22px;
+  border-bottom: 1px solid #dedede;
+}
+
+.admin-settings-nav button {
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  padding: 12px 14px;
+  color: #686868;
+  cursor: pointer;
+}
+
+.admin-settings-nav button[aria-current="page"] {
+  border-color: #1c1c1c;
+  color: #1c1c1c;
+  font-weight: 600;
+}
+
+.admin-settings-card {
+  margin-top: 18px;
+  border: 1px solid #e4e4e4;
+  padding: clamp(20px, 4vw, 36px);
+}
+
+.admin-settings-card h2 {
+  margin: 0;
+  font-size: 14px;
+  letter-spacing: .1em;
+}
+
+.admin-settings-card-heading {
+  margin-bottom: 22px;
+}
+
+.admin-settings-card-heading p {
+  margin: 8px 0 0;
+  font-size: 13px;
+}
+
+.admin-settings-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.admin-settings-grid label,
+.admin-settings-invite label,
+.admin-settings-field {
+  display: grid;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.admin-settings-grid input,
+.admin-settings-grid textarea,
+.admin-settings-grid select,
+.admin-settings-invite input,
+.admin-settings-invite select,
+.admin-settings-field textarea,
+.admin-settings-table select {
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid #d7d7d7;
+  border-radius: 0;
+  background: #fff;
+  padding: 10px 12px;
+}
+
+.admin-settings-grid textarea,
+.admin-settings-field textarea {
+  resize: vertical;
+}
+
+.admin-settings-grid small {
+  color: #666;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.admin-settings-wide {
+  grid-column: 1 / -1;
+}
+
+.admin-settings-status {
+  display: grid;
+  gap: 6px;
+  min-width: 140px;
+  border: 1px solid #e2e2e2;
+  padding: 14px;
+  font-size: 11px;
+}
+
+.admin-settings-status span {
+  color: #666;
+  letter-spacing: .1em;
+}
+
+.admin-settings-notice,
+.admin-settings-info {
+  border: 1px solid #d7d7d7;
+  background: #ededed;
+  padding: 12px 14px;
+  color: #222;
+  font-size: 13px;
+}
+
+.admin-settings-error {
+  border: 1px solid #bdbdbd;
+  background: #e8e8e8;
+  padding: 12px 14px;
+  color: #1c1c1c;
+  font-size: 13px;
+}
+
+.admin-settings-state {
+  color: #666;
+  padding: 20px 0;
+}
+
+.admin-settings-invite {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) minmax(150px, .5fr) auto;
+  align-items: end;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.admin-settings-invite label {
+  font-size: 12px;
+}
+
+.admin-settings-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.admin-settings-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  text-align: left;
+}
+
+.admin-settings-table caption {
+  padding: 0 0 10px;
+  color: #666;
+  text-align: left;
+}
+
+.admin-settings-table th,
+.admin-settings-table td {
+  border-bottom: 1px solid #e4e4e4;
+  padding: 12px 10px;
+  vertical-align: top;
+}
+
+.admin-settings-table th {
+  color: #666;
+  font-size: 10px;
+  letter-spacing: .1em;
+}
+
+.admin-settings-table code {
+  display: block;
+  max-width: 280px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.admin-settings-toggle {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.admin-settings-field {
+  max-width: 720px;
+  margin-bottom: 20px;
+}
+
+.admin-settings-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.admin-settings-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 720px) {
+  .admin-settings-heading {
+    flex-direction: column;
+  }
+
+  .admin-settings-grid,
+  .admin-settings-invite {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-settings-wide {
+    grid-column: auto;
+  }
+
+  .admin-settings-status {
+    width: 100%;
+  }
+}

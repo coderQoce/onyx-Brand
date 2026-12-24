@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900">
+  <defs>
+    <linearGradient id="fabric" x2="1" y2="1">
+      <stop stop-color="#777"/>
+      <stop offset=".55" stop-color="#4f4f4f"/>
+      <stop offset="1" stop-color="#393939"/>
+    </linearGradient>
+    <pattern id="grain" width="12" height="12" patternUnits="userSpaceOnUse">
+      <path d="M0 2h12M0 8h12" stroke="#aaa" stroke-opacity=".08"/>
+    </pattern>
+  </defs>
+  <rect width="900" height="900" fill="#bcbcbc"/>
+  <path d="M80 90h760v810H80z" fill="url(#fabric)"/>
+  <path d="M80 90h760v810H80z" fill="url(#grain)"/>
+  <path d="M202 220q45-105 132-105t132 105l167 111-91 166-105-65v368H215V432l-105 65-91-166z" fill="#525252" stroke="#858585" stroke-width="9"/>
+  <path d="M334 126q0 121 132 0" fill="none" stroke="#303030" stroke-width="18"/>
+  <path d="M452 245v349M276 445h253" stroke="#777" stroke-width="5" opacity=".5"/>
+  <path d="M95 164h747" stroke="#a1a1a1" stroke-opacity=".18" stroke-width="3"/>
+</svg>

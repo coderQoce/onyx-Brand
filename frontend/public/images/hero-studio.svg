@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 620">
+  <defs>
+    <linearGradient id="bg" x2="0" y2="1">
+      <stop stop-color="#ededed"/>
+      <stop offset="1" stop-color="#dedede"/>
+    </linearGradient>
+    <linearGradient id="hoodie" x2="1" y2="1">
+      <stop stop-color="#858585"/>
+      <stop offset="1" stop-color="#5e5e5e"/>
+    </linearGradient>
+    <linearGradient id="pants" x2="1" y2="0">
+      <stop stop-color="#777"/>
+      <stop offset="1" stop-color="#555"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="620" fill="url(#bg)"/>
+  <path d="M0 506c380-34 784-27 1600 1v113H0z" fill="#d2d2d2"/>
+  <ellipse cx="1055" cy="574" rx="148" ry="19" fill="#aaa" opacity=".28"/>
+  <circle cx="1050" cy="111" r="38" fill="#b1b1b1"/>
+  <path d="M1016 150q34-21 68 0l38 25 30 149-49 14-1 96H984l-3-96-49-14 30-149z" fill="url(#hoodie)"/>
+  <path d="M1017 148q33-31 66 0l-10 37h-46z" fill="#717171"/>
+  <path d="m963 174-38 140 34 14 57-112-10-54zM1112 174l37 140-34 14-56-112 10-54z" fill="#666"/>
+  <path d="m1000 421 50 1 2 127-12 30h-49l7-29zM1060 422l51-1-1 128 14 29h-49l-14-30z" fill="url(#pants)"/>
+  <path d="M992 572h54l-2 13H971q-6-4 3-10zM1072 572h50l21 10q4 5-3 5h-68z" fill="#444"/>
+  <path d="M1003 258h96" stroke="#999" stroke-width="2" opacity=".45"/>
+</svg>
