@@ -44,11 +44,15 @@ router.get(
     const { data, error } = await supabase.from('homepage_content').select('section,content')
     if (error) throw databaseError(error)
     const contentBySection = Object.fromEntries((data ?? []).map(({ section, content }) => [section, content ?? {}]))
+    const sectionContent = (section) => {
+      const value = contentBySection[section]
+      return value && typeof value === 'object' && !Array.isArray(value) ? value : {}
+    }
     const content = {
       ...homepageDefaults,
-      ...Object.fromEntries(Object.entries(contentBySection.hero).filter(([key]) => key in homepageDefaults)),
-      ...Object.fromEntries(Object.entries(contentBySection.split).filter(([key]) => key in homepageDefaults)),
-      ...Object.fromEntries(Object.entries(contentBySection.promo).filter(([key]) => key in homepageDefaults)),
+      ...Object.fromEntries(Object.entries(sectionContent('hero')).filter(([key]) => key in homepageDefaults)),
+      ...Object.fromEntries(Object.entries(sectionContent('split')).filter(([key]) => key in homepageDefaults)),
+      ...Object.fromEntries(Object.entries(sectionContent('promo')).filter(([key]) => key in homepageDefaults)),
     }
     response.json({ data: Object.fromEntries(
       Object.keys(homepageDefaults).map((key) => [key, typeof content[key] === 'string' && content[key] ? content[key] : homepageDefaults[key]]),
