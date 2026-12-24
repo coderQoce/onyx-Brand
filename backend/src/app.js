@@ -16,6 +16,34 @@ import authRoutes from './routes/auth.js'
 
 export const app = express()
 
+// Render and other reverse proxies forward the originating client address.
+// Keep this before rate limiting so limits use the real client IP.
+app.set('trust proxy', 1)
+
+const allowedOrigin = new URL(env.FRONTEND_URL).origin
+const corsOptions = {
+  origin: (origin, callback) => {
+    // Requests without an Origin header are server-to-server or same-origin.
+    if (!origin) return callback(null, true)
+
+    let requestOrigin
+    try {
+      requestOrigin = new URL(origin).origin
+    } catch {
+      requestOrigin = origin
+    }
+
+    const allowed = requestOrigin === allowedOrigin
+    if (!allowed) {
+      console.warn('[cors] Rejected browser origin', { origin, allowedOrigin })
+    }
+    callback(null, allowed)
+  },
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+  optionsSuccessStatus: 204,
+}
+
 const apiLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 300,
@@ -42,15 +70,9 @@ const newsletterLimiter = rateLimit({
 })
 
 app.use(helmet())
-app.use(
-  cors({
-    origin: (origin, callback) => {
-      callback(null, origin === env.FRONTEND_URL)
-    },
-    methods: ['GET', 'POST', 'PATCH', 'DELETE', 'OPTIONS'],
-    allowedHeaders: ['Authorization', 'Content-Type'],
-  }),
-)
+app.use(cors(corsOptions))
+// Answer preflight requests before the API limiter and all route auth checks.
+app.options(/.*/, cors(corsOptions))
 app.post('/api/webhook', express.raw({ type: 'application/json', limit: '1mb' }))
 app.use(express.json({ limit: '1mb' }))
 app.use('/api', apiLimiter)
